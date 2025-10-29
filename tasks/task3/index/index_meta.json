@@ -1,0 +1,10 @@
+{
+  "kb_dir": "/home/crew/RAG/tasks/task2/knowledge_base",
+  "model": "BAAI/bge-base-en-v1.5",
+  "chunk_size": 800,
+  "chunk_overlap": 150,
+  "num_docs": 33,
+  "num_chunks": 45612,
+  "embed_time_sec": 4590.209,
+  "total_time_sec": 4591.514
+}

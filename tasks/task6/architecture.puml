@@ -1,0 +1,29 @@
+@startuml
+title RAG KB Daily Update Flow
+
+actor Scheduler as CRON
+rectangle Source {
+  folder "knowledge_base/" as KB
+}
+rectangle UpdateScript {
+  component "update_index.py" as Update
+}
+rectangle Processing {
+  component "Chunking" as Chunk
+  component "Embeddings (fastembed BGE)" as Emb
+}
+rectangle Index {
+  database "FAISS index" as Faiss
+}
+rectangle Logs {
+  file "update_logs.jsonl" as Logs
+}
+
+CRON --> Update : daily trigger (06:00)
+KB --> Update : scan new/changed files
+Update --> Chunk : split docs
+Chunk --> Emb : encode chunks
+Emb --> Faiss : add / rebuild
+Update --> Logs : write summary
+
+@enduml

@@ -1,0 +1,4 @@
+{"mode": "incremental", "files_scanned": 36, "files_new": 1, "files_changed": 33, "chunks_total": 11404, "embed_time_sec": 0.0, "total_time_sec": 1.489, "dry_run": true, "timestamp": 1761669538}
+{"mode": "incremental", "files_scanned": 35, "files_new": 0, "files_changed": 33, "chunks_total": 22806, "embed_time_sec": 3558.225, "total_time_sec": 3559.784, "timestamp": 1761670840}
+{"mode": "incremental", "files_scanned": 36, "files_new": 1, "files_changed": 33, "chunks_total": 34209, "embed_time_sec": 4799.415, "total_time_sec": 4801.07, "timestamp": 1761673317}
+{"mode": "incremental", "files_scanned": 36, "files_new": 1, "files_changed": 33, "chunks_total": 45612, "embed_time_sec": 4590.209, "total_time_sec": 4591.587, "timestamp": 1761673441}
