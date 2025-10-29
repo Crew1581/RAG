@@ -1,0 +1,13 @@
+{
+  "timestamp": 1761578910,
+  "processed": 34,
+  "ok": 33,
+  "failed": 1,
+  "errors": [
+    {
+      "url": "https://starwars.fandom.com/wiki/Chewbacca",
+      "error": "HTTPSConnectionPool(host='starwars.fandom.com', port=443): Read timed out."
+    }
+  ],
+  "out_dir": "tasks/task2/knowledge_base"
+}

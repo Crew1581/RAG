@@ -1,0 +1,17 @@
+version: "3.9"
+services:
+  ragbot:
+    build: .
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    volumes:
+      - ./tasks/task3/index:/app/tasks/task3/index:ro
+    command: ["python", "tasks/task4/rag_repl.py", "--index-dir", "/app/tasks/task3/index", "--model", "BAAI/bge-base-en-v1.5", "--top-k", "5", "--query", "Что такое Synth Flux?"]
+  telegram-bot:
+    build: .
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    volumes:
+      - ./tasks/task3/index:/app/tasks/task3/index:ro
+    command: ["python", "tasks/task4/telegram_bot.py", "--index-dir", "/app/tasks/task3/index", "--model", "BAAI/bge-base-en-v1.5", "--top-k", "5"]

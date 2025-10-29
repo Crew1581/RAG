@@ -1,0 +1,12 @@
+{"q": "Что такое Synth Flux?", "expect_success": true}
+{"q": "Что такое Void Core?", "expect_success": true}
+{"q": "Что такое Starblade?", "expect_success": true}
+{"q": "Что такое Aetherwing?", "expect_success": true}
+{"q": "Кто такие Aethri?", "expect_success": true}
+{"q": "Что такое Korvasson?", "expect_success": true}
+{"q": "Что такое Phase-Slip Engine?", "expect_success": true}
+{"q": "Кто такой Aren Valis?", "expect_success": true}
+{"q": "Кто такой Oben Kael?", "expect_success": true}
+{"q": "Что такое Nyx Dart?", "expect_success": true}
+{"q": "Кто такая Laera Nyx?", "expect_success": false}
+{"q": "Кем является Xarn Velgor?", "expect_success": false}

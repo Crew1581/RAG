@@ -1,0 +1,29 @@
+@startuml
+actor Evaluator
+participant "evaluate.py" as Eval
+participant "rag_repl.py" as Bot
+participant FAISS as Index
+participant "Embeddings" as Embed
+database Logs
+
+Evaluator -> Eval: load golden_questions
+loop For each question
+  Eval -> Bot: run_once(query, pre/post guards)
+  Bot -> Embed: embed(query)
+  Bot -> Index: search top-k
+  Index --> Bot: chunks
+  Bot -> Bot: build prompt (Few-shot, CoT)
+  Bot -> Bot: offline/LLM answer
+  Bot --> Eval: result {answer, chunks}
+  Eval -> Logs: write logs.jsonl
+end
+Eval -> Eval: compute metrics (success rate, coverage)
+Eval -> Logs: write summary.json
+
+== Возможные сбои ==
+note over Bot,Index
+- Пустой индекс или невалидные чанки
+- Фильтр отбрасывает все фрагменты
+- Нет соединения с внешней LLM (offline fallback)
+end note
+@enduml
